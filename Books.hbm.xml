@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" 
+                   assembly="LibraryManagementSystem"                  
+                   namespace="LibraryManagementSystem.Models">
+
+  <class name ="Book" table ="books">
+
+    <id name="Id" column="id" type="int">
+      <generator class="identity"/>
+    </id>
+    <property name="Title" column="title" type="string" length="200" not-null="true"/>
+    <property name="Author" column="author" type="string" length="200" not-null="true"/>
+    <property name="IsIssued" column="isIssued" type="bool"/>
+  </class>
+
+</hibernate-mapping>
+
