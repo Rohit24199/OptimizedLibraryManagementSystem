@@ -1,10 +1,13 @@
 ﻿using NHibernate;
 using NHibernate.Cfg;
+using NHibernate.Dialect.Function;
 
 namespace LibraryManagementSystem.NhibernateHelper
 {
     public class NhibernateHelper
     {
+
+        static string filename = "hibernate.cfg.xml";
 
         public static ISessionFactory? _sessionFactory;
 
@@ -16,7 +19,7 @@ namespace LibraryManagementSystem.NhibernateHelper
                 {
                     var configuration = new Configuration();
 
-                    configuration.Configure("hibernate.cfg.xml");
+                    configuration.Configure(filename);
                     configuration.AddAssembly(typeof(NhibernateHelper).Assembly);
 
                     _sessionFactory = configuration.BuildSessionFactory();

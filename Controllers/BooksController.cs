@@ -1,11 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
 using LibraryManagementSystem.Models;
 using LibraryManagementSystem.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace LibraryManagementSystem.Controllers
 {
+    [EnableRateLimiting("leaky")]
     [ApiController]
     [Route("v1/books")]
+    [Authorize]
     public class BooksController : ControllerBase
     {
         private readonly ILibraryService _service;
@@ -18,18 +22,28 @@ namespace LibraryManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> AddBook([FromBody] BookRequest request)
         {
-            var book = new Book { Title = request.Title, Author = request.Author };
-            await _service.AddBookAsync(book);
+            var book = await _service.AddBookAsync(request);
             return Ok(new { book.Id, book.Title, book.Author, book.IsIssued });
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetBooks()
+        public async Task<IActionResult> GetBooks([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
-            var books = await _service.GetBooksAsync();
+            /*var books = await _service.GetBooksAsync();
             var result = books.Where(b => b != null)
                 .Select(b => new { b.Id, b.Title, b.Author, b.IsIssued }).ToList();
-            return Ok(result);
+            return Ok(result);*/
+
+            var result = await _service.GetBooksPaginatedAsync(pageNumber, pageSize);
+
+            return Ok(new
+            {
+                result.PageNumber,
+                result.TotalPages,
+                result.TotalCount,
+                result.PageSize,
+               Items = result.Items.Where(b => b != null).Select(b => new { b.Id, b.Title, b.Author, b.IsIssued })
+            });
         }
 
         [HttpPut("{id}/issue")]

@@ -8,7 +8,5 @@ namespace LibraryManagementSystem.Models
         public virtual string Title { get; set; } = string.Empty;
         public virtual string Author { get; set; } = string.Empty;
         public virtual bool IsIssued { get; set; }
-
-
     }
 }

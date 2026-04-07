@@ -5,6 +5,7 @@ using NHibernate;
 using LibraryManagementSystem.NhibernateHelper;
 using LibraryManagementSystem.UnitofWork;
 using NHSession = NHibernate.ISession;
+using LibraryManagementSystem.Exceptions;
 
 
 
@@ -51,10 +52,19 @@ namespace LibraryManagementSystem.Repository
             var book = await _uow.Session.GetAsync<Book>(id);
 
             if (book == null)
-                throw new Exception("Book not found");
+                throw new NotFoundExceptions("Book not found");
 
             await _uow.Session.DeleteAsync(book);
             
+        }
+
+        public async Task<(List<Book> books, int TotalCount)> GetPaginatedAsync(int pageNumber, int pageSize)
+        {
+            var totalCount = await _uow.Session.QueryOver<Book>().RowCountAsync();
+
+            var books = await _uow.Session.QueryOver<Book>().Skip((pageNumber-1)*pageSize).Take(pageSize).ListAsync<Book>();
+
+            return (books.ToList(), totalCount);
         }
     }
 }

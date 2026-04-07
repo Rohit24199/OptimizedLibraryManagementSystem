@@ -13,5 +13,7 @@ namespace LibraryManagementSystem.Interfaces
         Task UpdateAsync(Book book);
 
         Task DeleteAsync(int id);
+
+        Task<(List<Book> books, int TotalCount)> GetPaginatedAsync(int pageNumber, int pageSize);
     }
 }

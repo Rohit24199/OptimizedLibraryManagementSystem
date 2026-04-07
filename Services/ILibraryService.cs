@@ -4,7 +4,7 @@ namespace LibraryManagementSystem.Services
 {
     public interface ILibraryService
     {
-        Task AddBookAsync(Book book);
+        Task<Book> AddBookAsync(BookRequest request);
 
         Task<List<Book>> GetBooksAsync();
 
@@ -15,5 +15,8 @@ namespace LibraryManagementSystem.Services
         Task ReturnBookAsync(int id);
 
         Task DeleteBookAsync(int id);
+
+        Task<PaginationResponse<Book>> GetBooksPaginatedAsync(int pageNumber, int pageSize);
+
     }
 }
